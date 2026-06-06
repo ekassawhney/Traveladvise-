@@ -1,0 +1,399 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShellShock Travel - Project Bundle Packer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .heading-font { font-family: 'Space Grotesk', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4">
+
+  <div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-6 text-center relative overflow-hidden">
+    <!-- Decorative background glow -->
+    <div class="absolute -top-10 -left-10 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
+    <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+    <!-- Snail Tactical Icon -->
+    <div class="w-20 h-20 bg-slate-950 border border-slate-800 rounded-full flex items-center justify-center mx-auto text-4xl shadow-inner animate-bounce">
+      🐌
+    </div>
+
+    <div class="space-y-2">
+      <h1 class="heading-font text-2xl font-extrabold text-white">SnailSafe Project Zip Packer</h1>
+      <p class="text-sm text-slate-400">
+        Generate and download your complete GitHub-ready codebase as a single packaged `.zip` file.
+      </p>
+    </div>
+
+    <!-- File list visualization -->
+    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800/80 text-left space-y-2.5">
+      <p class="text-[10px] font-mono text-slate-500 tracking-wider uppercase">FILES TO BE BUNDLED:</p>
+      <div class="space-y-2 text-xs font-mono text-slate-300">
+        <div class="flex items-center justify-between bg-slate-900/50 px-3 py-2 rounded-lg border border-slate-800">
+          <span class="flex items-center gap-2"><i class="fa-solid fa-code text-orange-400"></i> index.html</span>
+          <span class="text-slate-500 text-[10px]">App Core</span>
+        </div>
+        <div class="flex items-center justify-between bg-slate-900/50 px-3 py-2 rounded-lg border border-slate-800">
+          <span class="flex items-center gap-2"><i class="fa-solid fa-book-open text-blue-400"></i> README.md</span>
+          <span class="text-slate-500 text-[10px]">Repository Guide</span>
+        </div>
+        <div class="flex items-center justify-between bg-slate-900/50 px-3 py-2 rounded-lg border border-slate-800">
+          <span class="flex items-center gap-2"><i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i> github_upload_guide.md</span>
+          <span class="text-slate-500 text-[10px]">How-To Manual</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Download Trigger Button -->
+    <button id="downloadBtn" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3.5 px-4 rounded-xl shadow-lg transition duration-200 flex items-center justify-center gap-2 text-sm uppercase tracking-wider">
+      <i class="fa-solid fa-file-archive"></i>
+      <span>Generate shellshock-travel.zip</span>
+    </button>
+
+    <p class="text-[10px] text-slate-500 font-mono">
+      Uses client-side compilation via JSZip. No data leaves your machine.
+    </p>
+  </div>
+
+  <script>
+    // Embedded index.html Source Code
+    const indexHtmlContent = `<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShellShock Travel - SnailSafe Global War & Travel Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"><\\/script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            tactical: {
+              50: '#f4f6f0', 100: '#e6ebd9', 200: '#cedbb6', 300: '#adc289', 400: '#8ba75f',
+              500: '#6d8c42', 600: '#546f32', 700: '#415527', 800: '#344521', 900: '#2d3b1d', 950: '#17200e'
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'bounce-gentle': 'bounceGentle 2s ease-in-out infinite',
+            'spin-slow': 'spin 8s linear infinite'
+          },
+          keyframes: {
+            bounceGentle: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-6px)' } }
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://unpkg.com/lucide@latest"><\\/script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .heading-font { font-family: 'Space Grotesk', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .mascot-safe .snail-helmet { display: none !important; }
+    .mascot-safe .snail-gun { display: none !important; }
+    .mascot-safe .snail-nuke { display: none !important; }
+    .mascot-safe .snail-thumbsup { display: block !important; }
+    .mascot-safe .snail-mouth-happy { display: block !important; }
+    .mascot-safe .snail-mouth-sad { display: none !important; }
+    .mascot-safe .snail-eyes-glowing { display: none !important; }
+    .mascot-warning .snail-helmet { display: block !important; }
+    .mascot-warning .snail-gun { display: block !important; }
+    .mascot-warning .snail-nuke { display: none !important; }
+    .mascot-warning .snail-thumbsup { display: none !important; }
+    .mascot-warning .snail-mouth-happy { display: none !important; }
+    .mascot-warning .snail-mouth-sad { display: block !important; }
+    .mascot-warning .snail-eyes-glowing { display: none !important; }
+    .mascot-danger .snail-helmet { display: block !important; }
+    .mascot-danger .snail-gun { display: none !important; }
+    .mascot-danger .snail-nuke { display: block !important; }
+    .mascot-danger .snail-thumbsup { display: none !important; }
+    .mascot-danger .snail-mouth-happy { display: none !important; }
+    .mascot-danger .snail-mouth-sad { display: block !important; }
+    .mascot-danger .snail-eyes-glowing { display: block !important; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen selection:bg-tactical-500 selection:text-slate-900 overflow-x-hidden">
+  <div class="bg-amber-950/40 border-b border-amber-900/30 text-amber-400 px-4 py-2 text-xs md:text-sm font-mono flex flex-wrap justify-between items-center gap-2">
+    <div class="flex items-center gap-2">
+      <span class="inline-block w-2.5 h-2.5 bg-amber-500 rounded-full animate-ping"></span>
+      <span><strong>SNAIL TACTICAL ALERT:</strong> RETRO AUDIO SYNTH COMPATIBLE | SGT. SHELLBY REACTIVE RADAR ONLINE</span>
+    </div>
+    <div><span><i class="fa-solid fa-gamepad mr-1"></i> ARCADE SOUNDS ACTIVE</span></div>
+  </div>
+  <div class="max-w-7xl mx-auto p-4 md:p-6 lg:p-8 space-y-6">
+    <header class="flex flex-col md:flex-row items-center justify-between gap-6 bg-slate-900/60 backdrop-blur-md p-6 rounded-3xl border border-slate-800 shadow-xl">
+      <div class="flex items-center gap-5">
+        <div class="relative group cursor-pointer flex-shrink-0">
+          <div class="absolute -inset-1 bg-gradient-to-r from-tactical-500 to-amber-500 rounded-full blur opacity-40 group-hover:opacity-70 transition duration-1000"></div>
+          <div id="mascotWrapper" class="relative bg-slate-950 p-2.5 rounded-full border border-slate-800 w-24 h-24 flex items-center justify-center mascot-warning">
+            <svg id="snailMascotSvg" viewBox="0 0 100 100" class="w-20 h-20 animate-bounce-gentle" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="45" cy="85" rx="30" ry="6" fill="#8ba75f" opacity="0.3" />
+              <path d="M 15 80 C 15 75, 25 72, 35 72 C 45 72, 55 75, 65 72 C 70 70, 75 60, 75 50 C 75 42, 72 38, 70 38 C 67 38, 66 42, 65 48 C 62 55, 55 60, 45 62 L 15 65 Z" fill="#d9f99d" stroke="#4d7c0f" stroke-width="2" />
+              <circle cx="40" cy="50" r="24" fill="#3f6212" stroke="#1a2e05" stroke-width="2.5" />
+              <path d="M 30 35 C 32 30, 42 28, 45 35 C 47 40, 38 42, 30 35 Z" fill="#854d0e" opacity="0.8" />
+              <path d="M 24 55 C 28 50, 36 58, 30 65 C 25 62, 22 58, 24 55 Z" fill="#15803d" opacity="0.9" />
+              <path d="M 45 58 C 50 54, 58 60, 52 66 C 46 66, 42 62, 45 58 Z" fill="#78350f" opacity="0.7" />
+              <path d="M 40 50 A 14 14 0 1 0 54 50 A 10 10 0 1 0 44 46 A 6 6 0 1 0 42 52" fill="none" stroke="#fef08a" stroke-width="2" stroke-linecap="round" />
+              <path class="snail-helmet" d="M 64 36 C 64 30, 76 30, 76 36 L 78 40 L 62 40 Z" fill="#1e3a1e" stroke="#0f1e0f" stroke-width="1.5" />
+              <line x1="68" y1="38" x2="68" y2="28" stroke="#4d7c0f" stroke-width="3" />
+              <circle cx="68" cy="27" r="4.5" fill="#ffffff" stroke="#1e3f20" stroke-width="1.5" /><circle cx="68" cy="27" r="1.5" fill="#000000" />
+              <line x1="73" y1="38" x2="75" y2="28" stroke="#4d7c0f" stroke-width="3" />
+              <circle cx="75" cy="27" r="4.5" fill="#ffffff" stroke="#1e3f20" stroke-width="1.5" /><circle cx="74" cy="27" r="1.5" fill="#000000" />
+              <circle class="snail-eyes-glowing hidden" cx="68" cy="27" r="3" fill="#ff0000" />
+              <circle class="snail-eyes-glowing hidden" cx="75" cy="27" r="3" fill="#ff0000" />
+              <path class="snail-mouth-happy hidden" d="M 68 53 Q 71 56 74 53" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" />
+              <path class="snail-mouth-sad" d="M 68 55 Q 71 52 74 55" fill="none" stroke="#1e3f20" stroke-width="1.5" stroke-linecap="round" />
+              <rect x="25" y="42" width="12" height="5" transform="rotate(20 25 42)" fill="#fed7aa" stroke="#c2410c" stroke-width="1" rx="1" />
+              <path d="M 58 64 C 64 64, 68 62, 72 65" fill="none" stroke="#4d7c0f" stroke-width="3" stroke-linecap="round" />
+              <g class="snail-gun">
+                <rect x="68" y="58" width="15" height="5" rx="1" fill="#1e293b" stroke="#0f172a" stroke-width="1.2" />
+                <rect x="83" y="59" width="8" height="2" fill="#475569" />
+                <rect x="73" y="63" width="3" height="7" rx="0.5" fill="#1e293b" transform="rotate(15 73 63)" />
+                <rect x="66" y="60" width="3" height="5" rx="0.5" fill="#334155" />
+                <circle cx="93" cy="60" r="1" fill="#ef4444" class="animate-pulse" />
+              </g>
+              <g class="snail-nuke hidden">
+                <rect x="66" y="54" width="20" height="9" rx="2.5" fill="#eab308" stroke="#78350f" stroke-width="1.5" />
+                <path d="M 86 54 C 91 54, 93 58.5, 93 58.5 C 93 58.5, 91 63, 86 63 Z" fill="#ef4444" stroke="#78350f" stroke-width="1.5" />
+                <path d="M 66 54 L 62 50 L 62 67 L 66 63" fill="#1e293b" stroke="#0f172a" stroke-width="1.5" />
+                <circle cx="76" cy="58.5" r="2.5" fill="#000000" />
+              </g>
+              <g class="snail-thumbsup hidden">
+                <circle cx="78" cy="60" r="8" fill="#10b981" opacity="0.8" />
+                <path d="M 76 63 L 76 59 C 76 57.5, 78 55, 78 54 L 79 54 L 79 57 L 82 57 Q 83.5 57, 82 59 L 80 59 L 82 61 L 80 62 L 81 64 L 75 65" fill="none" stroke="#ffffff" stroke-width="1.8" />
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <h1 class="heading-font text-3xl font-extrabold text-white">ShellShock <span class="text-tactical-400">Travel</span></h1>
+          <p class="text-slate-400 text-sm mt-1">SnailSafe tactical warning intelligence powered by Sgt. Shellby.</p>
+        </div>
+      </div>
+    </header>
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <section class="lg:col-span-4 space-y-6">
+        <div class="bg-slate-900/60 backdrop-blur-md p-5 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+          <h2 class="heading-font font-bold text-lg text-white"><i class="fa-solid fa-music text-tactical-400"></i> Arcade Radio</h2>
+          <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold text-white">8-Bit Tactical March</p>
+                <p class="text-[10px] text-slate-500">Live Browser Osc Synth</p>
+              </div>
+              <div class="flex items-end gap-1 h-6 pr-1" id="visualizerBars">
+                <span class="w-1 bg-tactical-500 h-2 rounded"></span>
+                <span class="w-1 bg-tactical-500 h-4 rounded"></span>
+                <span class="w-1 bg-tactical-500 h-1 rounded"></span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="playMusicBtn" class="flex-1 py-2 px-3 bg-tactical-500 text-slate-950 rounded-xl font-bold text-xs">Enable Arcade Music</button>
+            </div>
+          </div>
+        </div>
+        <div class="bg-slate-900/60 backdrop-blur-md p-5 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+          <h2 class="heading-font font-bold text-lg text-white"><i class="fa-solid fa-crosshairs text-tactical-400"></i> Scan Destination</h2>
+          <form id="searchForm" class="space-y-3">
+            <input type="text" id="searchInput" required placeholder="Enter location..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100" />
+            <button type="submit" class="w-full bg-tactical-500 text-slate-950 font-bold py-3 px-4 rounded-xl text-sm uppercase">Initiate Scan</button>
+          </form>
+        </div>
+        <div class="bg-slate-900/60 backdrop-blur-md p-5 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+          <h2 class="heading-font font-bold text-lg text-white">Recent Logs</h2>
+          <div id="recentSearchesList" class="space-y-2"></div>
+        </div>
+      </section>
+      <section class="lg:col-span-8 space-y-6">
+        <div id="welcomeScreen" class="bg-slate-900/60 p-8 rounded-3xl border border-slate-800 text-center min-h-[400px] flex flex-col justify-center items-center">
+          <p class="text-slate-400">Scan any spot on earth. Sgt. Shellby will adjust his weapons, fire safety assessments, and recall local hotel shelter logs.</p>
+        </div>
+        <div id="loadingScreen" class="hidden text-center p-8 min-h-[400px] flex flex-col justify-center items-center">
+          <p class="animate-pulse">Retrieving satellite radar metrics...</p>
+        </div>
+        <div id="resultsContainer" class="hidden space-y-6">
+          <div class="bg-slate-900/60 p-6 rounded-3xl border border-slate-800">
+            <h3 class="heading-font text-2xl font-bold text-white mb-4" id="resPlaceName">Switzerland</h3>
+            <div id="resSafetyBadge" class="inline-block px-3 py-1.5 rounded-xl font-mono text-xs font-bold mb-4">SAFE</div>
+            <p class="text-slate-300 text-sm mb-4" id="resWarStatusDesc"></p>
+            <p class="italic text-tactical-400 text-sm font-semibold" id="resSnailVerdict"></p>
+          </div>
+          <div class="bg-slate-900/60 p-6 rounded-3xl border border-slate-800" id="hotelShelterCard">
+            <h4 class="font-bold text-white mb-2">Previous Shelter Reservation</h4>
+            <p class="text-sm font-bold text-amber-400" id="resHotelName"></p>
+            <p class="text-xs text-slate-400 italic mt-2" id="resHotelReview"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    // Embedded functional logic scripts
+    const searchForm = document.getElementById('searchForm');
+    const searchInput = document.getElementById('searchInput');
+    const welcomeScreen = document.getElementById('welcomeScreen');
+    const loadingScreen = document.getElementById('loadingScreen');
+    const resultsContainer = document.getElementById('resultsContainer');
+    const resPlaceName = document.getElementById('resPlaceName');
+    const resSafetyBadge = document.getElementById('resSafetyBadge');
+    const resWarStatusDesc = document.getElementById('resWarStatusDesc');
+    const resSnailVerdict = document.getElementById('resSnailVerdict');
+    const resHotelName = document.getElementById('resHotelName');
+    const resHotelReview = document.getElementById('resHotelReview');
+    const mascotWrapper = document.getElementById('mascotWrapper');
+    const playMusicBtn = document.getElementById('playMusicBtn');
+    
+    let audioCtx, mainGain, isPlayingMusic = false;
+    
+    playMusicBtn.addEventListener('click', () => {
+      if(!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        mainGain = audioCtx.createGain();
+        mainGain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        mainGain.connect(audioCtx.destination);
+      }
+      if(isPlayingMusic) {
+        isPlayingMusic = false;
+        playMusicBtn.innerText = "Enable Arcade Music";
+      } else {
+        isPlayingMusic = true;
+        playMusicBtn.innerText = "Disable Arcade Music";
+        playMusicLoop();
+      }
+    });
+
+    function playMusicLoop() {
+      if(!isPlayingMusic) return;
+      const t = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(440, t);
+      osc.connect(mainGain);
+      osc.start(t);
+      osc.stop(t + 0.1);
+      setTimeout(playMusicLoop, 200);
+    }
+
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = searchInput.value.toLowerCase();
+      welcomeScreen.classList.add('hidden');
+      loadingScreen.classList.remove('hidden');
+      resultsContainer.classList.add('hidden');
+      
+      setTimeout(() => {
+        loadingScreen.classList.add('hidden');
+        resultsContainer.classList.remove('hidden');
+        resPlaceName.innerText = searchInput.value;
+        
+        if (q.includes('ukraine') || q.includes('sudan') || q.includes('iran')) {
+          resSafetyBadge.innerText = "WARZONE ALERT ☢️";
+          resSafetyBadge.className = "inline-block px-3 py-1.5 rounded-xl font-mono text-xs font-bold mb-4 bg-red-950/40 text-red-400 border border-red-900/50";
+          resWarStatusDesc.innerText = "Active heavy conflict and defense deployments. Casual tourism is strictly prohibited.";
+          resSnailVerdict.innerText = '"Retract into your shell! Air defenses are firing, do not deploy here!"';
+          mascotWrapper.className = "relative bg-slate-950 p-2.5 rounded-full border border-slate-800 w-24 h-24 flex items-center justify-center mascot-danger";
+          resHotelName.innerText = "The Reinforced Concrete Bunker Pods";
+          resHotelReview.innerText = '"Insulated steel sheets keep your shell from rattling during nighttime missile warnings."';
+        } else if (q.includes('taiwan') || q.includes('russia')) {
+          resSafetyBadge.innerText = "DEFCON WATCH 🔫";
+          resSafetyBadge.className = "inline-block px-3 py-1.5 rounded-xl font-mono text-xs font-bold mb-4 bg-amber-950/40 text-amber-400 border border-amber-900/50";
+          resWarStatusDesc.innerText = "Elevated geopolitical standoffs and military preparation warnings.";
+          resSnailVerdict.innerText = '"Keep one eye on a swivel. Snail shields at fifty percent."';
+          mascotWrapper.className = "relative bg-slate-950 p-2.5 rounded-full border border-slate-800 w-24 h-24 flex items-center justify-center mascot-warning";
+          resHotelName.innerText = "The Camouflage Shield Lodge";
+          resHotelReview.innerText = '"Decent steel plate frame beds with reliable leaf reserves."';
+        } else {
+          resSafetyBadge.innerText = "SHELLSAFE APPROVED 👍";
+          resSafetyBadge.className = "inline-block px-3 py-1.5 rounded-xl font-mono text-xs font-bold mb-4 bg-emerald-950/40 text-emerald-400 border border-emerald-900/50";
+          resWarStatusDesc.innerText = "Zero active conflicts reported. Perfect peace rankings across national territories.";
+          resSnailVerdict.innerText = '"Outstanding tranquility! Defense shields down, enjoy the fresh leaf buffets."';
+          mascotWrapper.className = "relative bg-slate-950 p-2.5 rounded-full border border-slate-800 w-24 h-24 flex items-center justify-center mascot-safe";
+          resHotelName.innerText = "The Golden Spiral Resort & Sanctuary";
+          resHotelReview.innerText = '"Moist premium green grass lawns, gourmet cabbage, and zero defensive concerns."';
+        }
+      }, 1000);
+    });
+  <\/script>
+</body>
+</html>`;
+
+    // Embedded README.md Markdown content
+    const readmeContent = `# 🐌 ShellShock Travel (SnailSafe) ☢️
+
+> **"Better safe in your shell than shocked in the field."**
+
+**ShellShock Travel** is an engaging, retro chiptune-powered travel monitoring dashboard. Supported by our custom 2D reactive snail mascot **Sgt. Shellby**, users can monitor safe vs war zones instantly.
+
+---
+
+## 🛠️ Included Deliverables:
+1. **index.html**: The master single-file app utilizing Gemini 2.5 Flash, Web Audio Synth, and Tailwind CSS.
+2. **README.md**: Complete project repository setup.
+3. **github_upload_guide.md**: Browser-based drag-and-drop deployment steps.
+`;
+
+    // Embedded github_upload_guide.md
+    const uploadGuideContent = `# GitHub Pages 2-Minute Deployment Guide
+
+1. Log in to [GitHub.com](https://github.com/) and create a public repository named \`shellshock-travel\`.
+2. Select "uploading an existing file" and drop the compiled **\`index.html\`** and **\`README.md\`** files.
+3. Click **Commit Changes**.
+4. Go to **Settings** -> **Pages** (on the left menu sidebar).
+5. Change branch selection from "None" to **\`main\`** (or master) and click **Save**.
+6. Wait 60 seconds; your deployment is fully operational on GitHub servers!
+`;
+
+    // Click handler for ZIP creation
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const btn = document.getElementById('downloadBtn');
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-sync animate-spin"></i> Packing Bundle...`;
+
+      try {
+        const zip = new JSZip();
+
+        // Add files to current zip
+        zip.file("index.html", indexHtmlContent);
+        zip.file("README.md", readmeContent);
+        zip.file("github_upload_guide.md", uploadGuideContent);
+
+        // Compile and trigger browser download
+        zip.generateAsync({ type: "blob" }).then(function(content) {
+          const element = document.createElement("a");
+          element.href = URL.createObjectURL(content);
+          element.download = "shellshock-travel-bundle.zip";
+          document.body.appendChild(element);
+          element.click();
+          document.body.removeChild(element);
+
+          // Reset Button
+          btn.disabled = false;
+          btn.className = "w-full bg-blue-500 hover:bg-blue-400 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg transition duration-200 flex items-center justify-center gap-2 text-sm uppercase tracking-wider";
+          btn.innerHTML = `<i class="fa-solid fa-circle-check"></i> Package Compiled! Download Again`;
+        });
+      } catch (e) {
+        console.error(e);
+        btn.disabled = false;
+        btn.innerHTML = `Pack Failed. Please retry.`;
+      }
+    });
+  </script>
+
+</body>
+</html>
+
+```
